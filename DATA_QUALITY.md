@@ -151,9 +151,12 @@ gate only runs on new/changed data; gating an old season is an explicit human de
 Two analysis tools came out of the METHODOLOGY.md proof of concept (branch
 `quality-gate-new-data`): `scripts/flag_bad_marks.py` (ceiling + better_than_best →
 `reports/flags_2015.csv`) and `scripts/cross_validate_ranking.py` (Ranking ECAT oracle →
-`reports/cross_validation_2015.csv`). The 2015 PoC found 137 physically impossible rows
+`reports/cross_validation_2015.csv`). The 2015 PoC flagged 137 physically impossible rows
 (78 of them Alçada percentages stored as heights) and 85 rows contradicted by the club's
-own curated ranking.
+own curated ranking. Two of the 137 were false positives — real junior 60 m hurdles marks
+(7.88 / 7.90 s) — which corrected the 60 m hurdle bounds (floor premium 0.9 s → floor
+7.3 s; ceiling 7.5 s, WR is 7.36 s); the same correction was ported to the website
+import gate (web-issues#198).
 
 ## Rules of engagement for the remaining work
 

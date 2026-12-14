@@ -110,11 +110,18 @@ class TestCeiling(unittest.TestCase):
         self.assertAlmostEqual(ceiling_for("llisos", 100.0), 9.8)
         # 110 m hurdles ceiling sits above the men's WR (12.80)
         self.assertGreater(ceiling_for("tanques", (110.0, None)), 12.8)
-        self.assertAlmostEqual(ceiling_for("tanques", (60.0, 0.5)), 8.0)
+        # 60 m bound is 7.5 s: WR is 7.36 s; the old 8.0 s sat inside the
+        # real junior range (7.6-7.99 s) and flagged genuine marks.
+        self.assertAlmostEqual(ceiling_for("tanques", (60.0, 0.5)), 7.5)
 
     def test_field_ceilings(self):
         self.assertAlmostEqual(ceiling_for("llargada", None), 9.2)
         self.assertAlmostEqual(ceiling_for("pes", 2.0), 25.0)
+
+    def test_hammer_is_not_shot_put(self):
+        # 'Martell pesat' contains 'pes'; the substring order used to give
+        # it the 25 m shot-put ceiling (real hammer marks are 40-80 m).
+        self.assertEqual(classify("Martell pesat (4 Kg)"), ("martell", None))
 
     def test_marxa_has_no_ceiling(self):
         self.assertIsNone(ceiling_for("marxa", 1000.0))
@@ -138,6 +145,17 @@ class TestFlagRow(unittest.TestCase):
     def test_plausible_mark_not_flagged(self):
         r = row("Llargada", "6.85")
         self.assertEqual(flag_row(r, group_key("Llargada", False), {}), [])
+
+    def test_real_junior_60m_hurdles_are_not_flagged(self):
+        # 2015 PoC: 7.88 / 7.90 s are real junior marks (the club DB holds
+        # validated 7.6-7.99 s); the old 8.0 s ceiling flagged them.
+        for mark in ("7.88", "7.90"):
+            r = row("60 metres tanques (0.50)", mark)
+            self.assertEqual(flag_row(r, group_key("60 metres tanques (0.50)", False), {}), [])
+
+    def test_hammer_marks_are_not_flagged_as_shot_put(self):
+        r = row("Martell pesat (4 Kg)", "45.00")
+        self.assertEqual(flag_row(r, group_key("Martell pesat (4 Kg)", False), {}), [])
 
     def test_better_than_best_above_margin(self):
         # Others in the group top out at 7.00; 7.30 is >2% better.

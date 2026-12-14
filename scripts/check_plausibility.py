@@ -35,7 +35,10 @@ DIST_FLOOR = {
     800: 95.0, 1000: 120.0, 1500: 195.0, 2000: 280.0, 3000: 440.0,
     5000: 750.0, 10000: 1560.0,
 }
-HURDLE_EXTRA = {60: 1.5, 80: 2.0, 100: 2.5, 110: 3.0, 200: 3.0, 300: 6.0, 400: 8.0, 330: 8.0}
+# 60 m premium is 0.9 (not 1.5): the WR is 7.36 s and real junior marks run
+# 7.6-7.99 s (2015 PoC + club DB evidence); 1.5 would floor at 7.9 s and
+# quarantine genuine marks.
+HURDLE_EXTRA = {60: 0.9, 80: 2.0, 100: 2.5, 110: 3.0, 200: 3.0, 300: 6.0, 400: 8.0, 330: 8.0}
 SUB_MINUTE_OK = {300, 400, 500}  # llisos distances where sub-minute is possible
 
 TRACK_RE = re.compile(r"^(\d{1,3}(?:\.\d{3})?|\d{3,5}) metres (llisos|tanques|obstacles|marxa)")

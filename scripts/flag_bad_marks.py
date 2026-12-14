@@ -49,7 +49,9 @@ CEILING_TRACK = {  # seconds
     2000: 295.0, 3000: 452.0, 5000: 780.0, 10000: 1620.0,
 }
 # Hurdle ceilings, directly (WR + hurdle premium + margin), keyed by distance.
-CEILING_HURDLES = {60: 8.0, 80: 10.0, 100: 13.2, 110: 13.4, 200: 23.0, 300: 38.0, 400: 48.5}
+# 60 m bound is 7.5 s: WR is 7.36 s; the old 8.0 s sat inside the real junior
+# range (7.6-7.99 s) and flagged genuine marks (2015 PoC + club DB evidence).
+CEILING_HURDLES = {60: 7.5, 80: 10.0, 100: 13.2, 110: 13.4, 200: 23.0, 300: 38.0, 400: 48.5}
 CEILING_FIELD = {  # metres
     "llargada": 9.2, "alçada": 2.52, "perxa": 6.45, "triple": 18.8,
     "pes": 25.0, "disc": 80.0, "javelina": 105.0, "martell": 90.0,
@@ -114,6 +116,10 @@ def classify(d):
         return ("triple", None)
     if re.search(r"llargada", d):
         return ("llargada", None)
+    # Hammer before shot put: 'Martell pesat' contains 'pes' and must not
+    # inherit the 25 m shot-put ceiling (real hammer marks are 40-80 m).
+    if re.search(r"martell|martillo", d):
+        return ("martell", None)
     m = re.search(r"pes|shot", d)
     if m:
         w = re.search(r"(\d+(?:[.,]\d+)?)\s*kg", d)
@@ -124,8 +130,6 @@ def classify(d):
     if re.search(r"javelina|dard", d):
         w = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:kg|gr|g\b)", d)
         return ("javelina", float(w.group(1).replace(",", ".")) if w else None)
-    if re.search(r"martell|martillo", d):
-        return ("martell", None)
     return ("unknown", None)
 
 

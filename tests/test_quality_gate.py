@@ -73,6 +73,9 @@ class TestScopeSelection(unittest.TestCase):
         import subprocess
         with tempfile.TemporaryDirectory() as repo:
             subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            # Hermetic identity: CI runners have no global git config.
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
             json_dir = os.path.join(repo, "seasons", "2026", "json")
             os.makedirs(json_dir)
             # committed, then modified

@@ -132,6 +132,32 @@ defect visible: `0:21:10.00` (Alicia Vázquez, 2019) is a 10 km walk in 21
 minutes — impossible, so it now appears in the plausibility report for the
 era-parser pass instead of hiding in an unparseable string.
 
+## Weekly quality gate (2026-12-14)
+
+New/changed season JSONs pass through `scripts/quality_gate.py` before the weekly Action
+pushes them (`.github/workflows/cat-results.yml`; locally `make quality-gate`, dry-run by
+default, `APPLY=1` to write): rows that fail the plausibility floor
+(`scripts/check_plausibility.py`) or the discipline ceiling (`scripts/flag_bad_marks.py`)
+are **quarantined** to `seasons/<year>/quarantine/` and removed from the JSON — the row
+stays visible with its reason, nothing is deleted; `better_than_best` rows are kept and
+listed in `reports/quality_gate_latest.md`. The nightly website import
+(`app:extractor:import-seasons`) therefore never sees physically impossible marks, and the
+import path gets its own value gate as a second layer (plan:
+`clubatletismetarragona.dev/docs/planning/2026-12-14-porta-de-qualitat-marques-import.md`).
+
+Historical seasons are **on hold** (imported, pending validation on the main website): the
+gate only runs on new/changed data; gating an old season is an explicit human decision.
+
+Two analysis tools came out of the METHODOLOGY.md proof of concept (branch
+`quality-gate-new-data`): `scripts/flag_bad_marks.py` (ceiling + better_than_best →
+`reports/flags_2015.csv`) and `scripts/cross_validate_ranking.py` (Ranking ECAT oracle →
+`reports/cross_validation_2015.csv`). The 2015 PoC flagged 137 physically impossible rows
+(78 of them Alçada percentages stored as heights) and 85 rows contradicted by the club's
+own curated ranking. Two of the 137 were false positives — real junior 60 m hurdles marks
+(7.88 / 7.90 s) — which corrected the 60 m hurdle bounds (floor premium 0.9 s → floor
+7.3 s; ceiling 7.5 s, WR is 7.36 s); the same correction was ported to the website
+import gate (web-issues#198).
+
 ## Rules of engagement for the remaining work
 
 1. Never "fix" an implausible value by editing the number — re-extract from the

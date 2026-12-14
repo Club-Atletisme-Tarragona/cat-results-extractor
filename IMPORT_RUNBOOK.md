@@ -18,6 +18,28 @@ consumer reads those files from GitHub and validates them with
 - **Provenance**: every file carries `event_src` (the competition PDF) and
   `event_name` (the sheet's own title), which the consumer stores per mark.
 
+## Value gate (2026-12-14, web-issues#198)
+
+Two layers keep physically impossible marks out of the database:
+
+1. **Extractor side (before push)**: the weekly Action runs
+   `scripts/quality_gate.py --apply --changed` between `process_all.py` and the
+   commit. Rows failing the plausibility floor (`scripts/check_plausibility.py`)
+   or the discipline ceiling (`scripts/flag_bad_marks.py`) are quarantined to
+   `seasons/<year>/quarantine/` and removed from the JSON; `better_than_best`
+   rows stay and are listed in `reports/quality_gate_latest.md`. The website
+   globs `json/` only, so quarantined rows never reach the import — but they
+   stay visible with their reason instead of being deleted.
+2. **Website side (at import)**: `PerformancePlausibilityService` (ported from
+   the same tables) discards implausible marks with the reason
+   `implausible_mark`; they land in the existing `rowsDiscarded` report instead
+   of becoming pending marks.
+
+Historical seasons are **on hold** (already imported, pending validation on the
+main website): the gate applies to new/changed data only; gating an old season
+is an explicit human decision. See `DATA_QUALITY.md` for the methodology and
+the 2015 PoC evidence.
+
 ## Schedules
 
 | Job | Cadence | Command | Why |

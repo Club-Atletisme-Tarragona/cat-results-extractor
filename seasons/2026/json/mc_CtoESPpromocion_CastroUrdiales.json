@@ -1,0 +1,31 @@
+{
+  "event_name": "Campeonato de España de Marcha de Invierno de Promoción y 10 km Master",
+  "event_date": "13/12/2026",
+  "event_location": "Castro Urdiales",
+  "total_results": 2,
+  "event_src": "https://www.rfeacontent.es/resultados/2026/marcha/mc_CtoESPpromocion_CastroUrdiales.pdf",
+  "results": [
+    {
+      "athlete_name": "FERNANDO FLORES MONTES",
+      "athlete_dob": "17/6/1969",
+      "athlete_id": "CL15201",
+      "performance": "52:28",
+      "discipline": "10 km Marcha Hombres M55",
+      "wind": null,
+      "position": 2,
+      "is_short_track": false,
+      "timing": "electronic"
+    },
+    {
+      "athlete_name": "STELLA PEREIRA CONTRERAS",
+      "athlete_dob": "11/12/2011",
+      "athlete_id": "CL7607",
+      "performance": "15:46",
+      "discipline": "3 km Marcha sub-16 Mujeres",
+      "wind": null,
+      "position": null,
+      "is_short_track": false,
+      "timing": "electronic"
+    }
+  ]
+}

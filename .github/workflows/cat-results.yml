@@ -43,6 +43,13 @@ jobs:
         run: |
           python3 process_all.py
 
+      - name: Comprovació de qualitat (porta de dades)
+        # odd/tasks/new-data-quality-gate.md: quarantine physically impossible
+        # rows from the JSONs about to be pushed; suspicious ones stay and are
+        # reported. Deterministic, and a no-op when nothing changed.
+        run: |
+          python3 scripts/quality_gate.py --apply --changed
+
       - name: Configurar git i fer commit/push
         if: success()
         run: |
